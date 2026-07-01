@@ -1,0 +1,52 @@
+// 🛠️ PRIVATE ADMIMS LOG — Only you edit this array. 
+const journalDispatches = [
+    {
+        title: "The Silent Shift in Pacific Salmon Stocks",
+        ocean: "Pacific Ocean",
+        date: "JULY 01, 2026",
+        image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80",
+        excerpt: "An analysis of rising thermocline depths shifting targeted wild salmon pathways thousands of miles off course, disrupting multi-generational artisanal fisheries."
+    },
+    {
+        title: "The Bottom-Trawling Conflict in the North Sea",
+        ocean: "Atlantic Ocean",
+        date: "JUNE 18, 2026",
+        image: "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=800&q=80",
+        excerpt: "As EU oceanic regulatory bodies clash with commercial unions, we break down the empirical habitat recovery data behind recent sanctuary expansions."
+    },
+    {
+        title: "Newsletter #4: Empowering Artisanal Communes",
+        ocean: "Indian Ocean",
+        date: "JUNE 05, 2026",
+        image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80",
+        excerpt: "Examining how decentralized territorial user rights in fisheries (TURFs) are successfully pushing back macro-industrial encroachment."
+    }
+];
+
+function buildJournalFeed() {
+    const container = document.getElementById('blog-container');
+    if(!container) return;
+    
+    container.innerHTML = '';
+
+    journalDispatches.forEach(dispatch => {
+        const article = document.createElement('article');
+        article.className = 'journal-card';
+        
+        article.innerHTML = `
+            <div class="card-img-wrapper">
+                <img src="${dispatch.image}" alt="${dispatch.title}" class="journal-img">
+                <span class="ocean-tag">${dispatch.ocean}</span>
+            </div>
+            <div class="journal-body">
+                <div class="journal-meta">${dispatch.date} &nbsp;|&nbsp; By The Captain</div>
+                <h3 class="journal-title">${dispatch.title}</h3>
+                <p class="journal-excerpt">${dispatch.excerpt}</p>
+                <a href="#" class="read-link">Read Dispatch <span>→</span></a>
+            </div>
+        `;
+        container.appendChild(article);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', buildJournalFeed);
